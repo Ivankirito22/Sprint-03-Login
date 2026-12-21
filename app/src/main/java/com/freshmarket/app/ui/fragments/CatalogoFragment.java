@@ -175,8 +175,13 @@ public class CatalogoFragment extends Fragment implements ProductoAdapter.Listen
 
     @Override
     public void onAnadir(Producto producto, int cantidad) {
-        carritoDao.anadir(producto, cantidad);
+        int enCarrito = carritoDao.anadir(producto, cantidad);
         cartVm.refrescar();
+        if (enCarrito < cantidad || enCarrito >= producto.getStock()) {
+            // se ha llegado al stock: avisamos de que no se pueden añadir más unidades
+            Mensajes.crear(b.getRoot(), getString(R.string.limite_stock, producto.getNombre(), enCarrito), Snackbar.LENGTH_LONG).show();
+            return;
+        }
         Mensajes.crear(b.getRoot(), getString(R.string.anadido_carrito, cantidad, producto.getNombre()), Snackbar.LENGTH_LONG)
                 .setAction(R.string.ver_carrito, v -> ((MainActivity) requireActivity()).irA(R.id.nav_carrito))
                 .show();

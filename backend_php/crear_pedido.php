@@ -9,8 +9,8 @@
  *   3) Se insertan las líneas en 'lineas_pedido' y se descuenta el stock.
  * Si algo falla se hace ROLLBACK y no se guarda nada.
  *
- * Seguridad: el precio y el total se recalculan en el servidor con los precios de la BBDD;
- * el 'total' y 'precio_unitario' que manda el cliente NO se fían.
+ * Seguridad: el precio y el total (base + IVA 10 %) se recalculan en el servidor con los precios
+ * de la BBDD; el 'total' y 'precio_unitario' que manda el cliente NO se fían.
  */
 require_once __DIR__ . '/config.php';
 exigir_metodo('POST');
@@ -73,7 +73,10 @@ try {
         $validadas[] = ['id' => $pid, 'cantidad' => $cant, 'precio' => (float)$p['precio']];
         $total += (float)$p['precio'] * $cant;
     }
-    $total = round($total, 2);
+    // Los precios de la BBDD no llevan IVA: base = suma, IVA = 10 % de la base
+    $base  = round($total, 2);
+    $iva   = round($base * 0.10, 2);
+    $total = round($base + $iva, 2);
 
     // 2) Cabecera
     $pdo->prepare('INSERT INTO pedidos (cliente_nombre, direccion, total) VALUES (:c, :d, :t)')
@@ -90,7 +93,7 @@ try {
     }
 
     $pdo->commit();
-    responder(201, ['estado' => 'ok', 'pedido_id' => $pedidoId, 'total' => $total]);
+    responder(201, ['estado' => 'ok', 'pedido_id' => $pedidoId, 'base' => $base, 'iva' => $iva, 'total' => $total]);
 } catch (PDOException $e) {
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();

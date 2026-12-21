@@ -1,0 +1,3 @@
+Capturas del emulador (catalogo, datos del pedido y favoritos).
+FALTAN por sacar tras ejecutar la app con la version final: carrito, confirmacion del pedido e historial.
+En Android Studio: icono de camara de la barra del emulador. Luego pegarlas en la memoria (apartado 3).

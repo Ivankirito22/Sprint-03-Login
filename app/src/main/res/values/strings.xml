@@ -16,6 +16,7 @@
     <string name="anadir">Añadir</string>
     <string name="anadido_carrito">%1$d × %2$s añadido al carrito</string>
     <string name="ver_carrito">VER CARRITO</string>
+    <string name="limite_stock">Solo hay stock para %2$d unidad(es) de %1$s en el carrito</string>
     <string name="stock_maximo">No hay más stock de este producto</string>
     <string name="catalogo_vacio">No hay productos que coincidan con la búsqueda</string>
     <string name="favorito_anadido">Añadido a favoritos</string>

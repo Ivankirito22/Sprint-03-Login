@@ -50,7 +50,7 @@ INSERT INTO productos (nombre, descripcion, categoria, precio, stock, imagen_url
 ('Tomate Ramillete 500g','Tomate de ramillete para ensalada.','Frutería',1.79,28,'img/tomate.png'),
 ('Barra de pan rústico','Pan de masa madre horneado cada mañana.','Panadería',0.95,40,'img/pan_rustico.png'),
 ('Croissant mantequilla x4','Cuatro croissants de mantequilla.','Panadería',2.29,20,'img/croissant.png'),
-('Pan de molde integral','Pan de molde integral 450g.','Panadería',1.65,25,'img/pan_molde.png'),
+('Pan integral','Pan de molde integral 450g.','Panadería',1.50,25,'img/pan_molde.png'),
 ('Agua mineral 6x1,5L','Pack de 6 botellas de agua mineral natural.','Bebidas',2.58,60,'img/agua.png'),
 ('Zumo de naranja 1L','Zumo de naranja exprimido, sin conservantes.','Bebidas',2.10,24,'img/zumo.png'),
 ('Café molido natural 250g','Café molido 100% arábica.','Bebidas',3.49,18,'img/cafe.png'),

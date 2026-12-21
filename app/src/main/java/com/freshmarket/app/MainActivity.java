@@ -41,6 +41,9 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
+        // Pulsar la pestaña que ya está abierta no hace nada (no se recarga ni se duplica)
+        binding.bottomNav.setOnItemReselectedListener(item -> { });
+
         if (savedInstanceState == null) {
             binding.bottomNav.setSelectedItemId(R.id.nav_catalogo); // lanza el listener y carga el catálogo
         } else {

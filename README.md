@@ -90,11 +90,17 @@ FreshMarket/
 │       ├── ui/adapters/              Adapters de los RecyclerView
 │       └── util/                     Formato y Mensajes
 ├── backend_php/              API: config.php, productos.php, crear_pedido.php,
-│                             historial_pedidos.php, freshmarket_db.sql e img/ (fotos)
-├── docs/                     Memoria (Word y PDF) y capturas de pantalla
+│                             historial_pedidos.php, freshmarket_db.sql, datos_prueba.sql e img/
+├── docs/                     Memoria (Word y PDF, 4 páginas) y capturas de pantalla
+├── PRUEBAS.md                Pruebas hechas y lista para probar a mano
 ├── iniciar_backend.bat       Prepara XAMPP y la base de datos con un clic
 └── README.md
 ```
+
+## Datos de prueba (opcional)
+
+Para probar casos límite (stock 1, stock 0, precio 0,01 €, precio 9999,99 €) importa también `backend_php/datos_prueba.sql` desde phpMyAdmin, después de `freshmarket_db.sql`.
+La lista de pruebas está en [PRUEBAS.md](PRUEBAS.md).
 
 ## API
 
@@ -104,6 +110,7 @@ FreshMarket/
 | POST | `crear_pedido.php` | Crea un pedido (transacción, comprueba stock, 201 + `pedido_id`) |
 | GET | `historial_pedidos.php?cliente=` | Pedidos de un cliente con sus líneas |
 
+`crear_pedido.php` responde con `pedido_id`, `base`, `iva` y `total` (base + IVA 10 %).
 Los errores se devuelven como `{"estado":"error","mensaje":"..."}` con código 400, 404, 405, 409 o 500.
 El servidor recalcula precios y total con los datos de MySQL, no se fía de lo que manda el móvil.
 
@@ -118,12 +125,13 @@ El historial está dividido por versiones para ver cómo fue creciendo el proyec
 | `version-0.3` | Base de datos local (SQLite) y conexión con la API (Retrofit) |
 | `version-0.4` | Pantalla de catálogo y menú de navegación |
 | `version-0.5` | Carrito, pedidos, favoritos y detalle del pedido |
-| `version-1.0` | **Versión final**: README, script del servidor, memoria y capturas |
+| `version-1.0` | README, script del servidor, memoria y capturas |
+| `version-2.0` | **Versión final**: ajustes según la guía del profe (IVA, límite de stock, migración de SQLite), datos de prueba, pruebas y memoria de 4 páginas |
 
-La versión final es la rama `main` (igual que `version-1.0`): es la que hay que usar para ejecutar la app.
+La versión final es la rama `main` (igual que `version-2.0`): es la que hay que usar para ejecutar la app.
 Las anteriores son fases intermedias y no compilan por sí solas. Para verlas: `git checkout version-0.3`, por ejemplo.
 
 ## Notas
 
-- Los precios incluyen IVA; el carrito desglosa base imponible e IVA (10 %).
+- Los precios del catálogo van **sin IVA**. El carrito calcula: base imponible = suma de subtotales, IVA = 10 % de la base y total = base + IVA. El servidor repite el cálculo y es el que manda.
 - El tráfico HTTP sin cifrar está permitido con `usesCleartextTraffic` (solo para desarrollo en local).

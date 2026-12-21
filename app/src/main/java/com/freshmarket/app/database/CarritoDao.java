@@ -37,6 +37,7 @@ public class CarritoDao {
         ContentValues cv = new ContentValues();
         cv.put("cantidad", nueva);
         cv.put("precio", p.getPrecio()); // refresca el precio por si ha cambiado en el servidor
+        cv.put("stock", p.getStock());
 
         if (existente > 0) {
             db.update(FreshMarketDbHelper.TABLA_CARRITO, cv, "producto_id = ?",
@@ -58,6 +59,7 @@ public class CarritoDao {
         cv.put("precio", item.getPrecio());
         cv.put("cantidad", item.getCantidad());
         cv.put("imagen_url", item.getImagenUrl());
+        cv.put("stock", item.getStock());
         helper.getWritableDatabase().insertWithOnConflict(FreshMarketDbHelper.TABLA_CARRITO, null, cv,
                 SQLiteDatabase.CONFLICT_REPLACE);
     }
@@ -66,11 +68,11 @@ public class CarritoDao {
     public List<ItemCarrito> obtenerTodos() {
         List<ItemCarrito> lista = new ArrayList<>();
         try (Cursor c = helper.getReadableDatabase().rawQuery(
-                "SELECT id_local, producto_id, nombre, precio, cantidad, imagen_url FROM "
+                "SELECT id_local, producto_id, nombre, precio, cantidad, imagen_url, stock FROM "
                         + FreshMarketDbHelper.TABLA_CARRITO + " ORDER BY id_local", null)) {
             while (c.moveToNext()) {
                 lista.add(new ItemCarrito(c.getLong(0), c.getInt(1), c.getString(2),
-                        c.getDouble(3), c.getInt(4), c.getString(5)));
+                        c.getDouble(3), c.getInt(4), c.getString(5), c.getInt(6)));
             }
         }
         return lista;

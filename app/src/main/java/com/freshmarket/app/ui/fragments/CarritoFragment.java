@@ -88,14 +88,14 @@ public class CarritoFragment extends Fragment implements CarritoAdapter.Listener
         for (ItemCarrito i : adapter.getItems()) {
             total += i.getSubtotal();
         }
-        total = Formato.redondear(total);
-        // Los precios del catálogo llevan el IVA incluido: base = total / 1,10
-        double base = Formato.redondear(total / (1 + TIPO_IVA));
-        double iva = Formato.redondear(total - base);
+        // Los precios del catálogo NO llevan IVA: base = suma de subtotales, IVA = 10 % de la base
+        double base = Formato.redondear(total);
+        double iva = Formato.redondear(base * TIPO_IVA);
+        double totalConIva = Formato.redondear(base + iva);
 
         b.tvBase.setText(Formato.precio(base));
         b.tvIva.setText(Formato.precio(iva));
-        b.tvTotal.setText(Formato.precio(total));
+        b.tvTotal.setText(Formato.precio(totalConIva));
 
         boolean vacio = adapter.getItemCount() == 0;
         b.tvCarritoVacio.setVisibility(vacio ? View.VISIBLE : View.GONE);
@@ -181,7 +181,9 @@ public class CarritoFragment extends Fragment implements CarritoAdapter.Listener
         for (ItemCarrito i : items) {
             total += i.getSubtotal();
         }
-        PedidoRequest pedido = new PedidoRequest(nombre, direccion, Formato.redondear(total), items);
+        double base = Formato.redondear(total);
+        double totalConIva = Formato.redondear(base + base * TIPO_IVA);
+        PedidoRequest pedido = new PedidoRequest(nombre, direccion, totalConIva, items);
 
         mostrarEnviando(true);
         ApiClient.getServicio().crearPedido(pedido).enqueue(new Callback<PedidoCreadoResponse>() {

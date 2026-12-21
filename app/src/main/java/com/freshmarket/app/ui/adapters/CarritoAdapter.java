@@ -2,6 +2,7 @@ package com.freshmarket.app.ui.adapters;
 
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -86,9 +87,13 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.CarritoV
 
             b.btnMas.setOnClickListener(v -> {
                 ItemCarrito item = actual();
-                if (item != null && item.getCantidad() < CANTIDAD_MAXIMA) {
+                if (item == null) return;
+                int limite = Math.min(CANTIDAD_MAXIMA, item.getStock());
+                if (item.getCantidad() < limite) {
                     listener.onCantidadCambiada(item, item.getCantidad() + 1);
                     notifyItemChanged(getBindingAdapterPosition());
+                } else {
+                    Toast.makeText(v.getContext(), R.string.stock_maximo, Toast.LENGTH_SHORT).show();
                 }
             });
 
