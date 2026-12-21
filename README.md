@@ -109,18 +109,19 @@ El servidor recalcula precios y total con los datos de MySQL, no se fía de lo q
 
 ## Versiones
 
-El historial está dividido por versiones (etiquetas de Git) para ver cómo fue creciendo el proyecto:
+El historial está dividido por versiones para ver cómo fue creciendo el proyecto. Cada versión es un commit y tiene su rama:
 
-| Etiqueta | Qué añade |
+| Rama | Qué añade |
 |---|---|
-| `v0.1` | Proyecto Android base: Gradle, manifiesto, temas y modelos |
-| `v0.2` | Backend PHP + base de datos MySQL + imágenes |
-| `v0.3` | Base de datos local (SQLite) y conexión con la API (Retrofit) |
-| `v0.4` | Pantalla de catálogo y menú de navegación |
-| `v0.5` | Carrito, pedidos, favoritos y detalle del pedido |
-| `v1.0` | **Versión final**: README, script del servidor, memoria y capturas |
+| `version-0.1` | Proyecto Android base: Gradle, manifiesto, temas y modelos |
+| `version-0.2` | Backend PHP + base de datos MySQL + imágenes |
+| `version-0.3` | Base de datos local (SQLite) y conexión con la API (Retrofit) |
+| `version-0.4` | Pantalla de catálogo y menú de navegación |
+| `version-0.5` | Carrito, pedidos, favoritos y detalle del pedido |
+| `version-1.0` | **Versión final**: README, script del servidor, memoria y capturas |
 
-La versión final es la rama `main` (etiqueta `v1.0`). Las anteriores son fases intermedias y no compilan por sí solas.
+La versión final es la rama `main` (igual que `version-1.0`): es la que hay que usar para ejecutar la app.
+Las anteriores son fases intermedias y no compilan por sí solas. Para verlas: `git checkout version-0.3`, por ejemplo.
 
 ## Notas
 
